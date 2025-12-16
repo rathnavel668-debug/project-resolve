@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Grievance History</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <h2>Grievance History</h2>
+
+    <div class="history-container" id="historyList"></div>
+
+    <div id="footer"></div>
+
+    <script>
+        // Load grievances from localStorage
+        function loadHistory() {
+            let list = JSON.parse(localStorage.getItem("grievances")) || [];
+            let container = document.getElementById("historyList");
+
+            container.innerHTML = "";
+
+            if (list.length === 0) {
+                container.innerHTML = "<p>No grievances submitted yet.</p>";
+                return;
+            }
+
+            list.forEach(g => {
+                container.innerHTML += `
+            <div class="history-card">
+                <h3>${g.title}</h3>
+                <p><strong>Name:</strong> ${g.name}</p>
+                <p><strong>Department:</strong> ${g.department}</p>
+                <p><strong>Description:</strong> ${g.description}</p>
+                <p><small>${g.date}</small></p>
+            </div>
+        `;
+            });
+        }
+
+        loadHistory();
+
+        // Load navbar & footer
+        fetch("components/navbar.html")
+            .then(r => r.text())
+            .then(d => document.getElementById("navbar").innerHTML = d);
+
+        fetch("components/footer.html")
+            .then(r => r.text())
+            .then(d => document.getElementById("footer").innerHTML = d);
+    </script>
+
+</body>
+
+</html>

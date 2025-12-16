@@ -1,0 +1,18 @@
+.container {
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    padding: 20px;
+    background: #eee;
+}
+
+.canvas {
+    flex: 1;
+    background: white;
+    height: 600px;
+    margin-left: 20px;
+    border-radius: 10px;
+    padding: 10px;
+}

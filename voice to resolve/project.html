@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Voice to Resolve</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <h1>Welcome to Voice‑to‑Resolve</h1>
+
+    <div class="card-container">
+
+        <div class="card" onclick="goTo('features.html')">
+            <h3>Features</h3>
+        </div>
+
+        <div class="card" onclick="goTo('dashboard.html')">
+            <h3>Dashboard</h3>
+        </div>
+
+        <div class="card" onclick="goTo('project.html')">
+            <h3>Projects</h3>
+        </div>
+
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+
+        fetch("components/navbar.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("navbar").innerHTML = html);
+
+        fetch("components/footer.html")
+            .then(res => res.text())
+            .then(html => document.getElementById("footer").innerHTML = html);
+    </script>
+
+</body>
+
+</html>

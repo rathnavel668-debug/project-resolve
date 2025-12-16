@@ -1,0 +1,10 @@
+#projectList {
+    margin-top: 20px;
+}
+
+.project-item {
+    padding: 10px;
+    background: white;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
